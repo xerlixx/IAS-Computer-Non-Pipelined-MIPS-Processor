@@ -1,0 +1,39 @@
+.data
+radius: .word 4  			#value of radius is stored
+count: .word 0   			#count variable is stored
+
+.text
+main:
+    lw $s0, radius			#s0 has radius value
+    lw $t0, count			#t0 has count
+    addi $t1, $zero, 1			#t1 has constant value 1
+    slt $s1, $s0, $t1			#s1=1 if radius<1 else s1=0
+    beq $s1, $t1, end			#if s1!=1, jump to lattice
+    addi $t2, $t1, 0			#$t2 = x = 1
+    addi $t3, $s0, 0			#$t3 = y = radius
+    mul $t7, $s0, $s0			#t7 = radius^2
+while:
+    slt $s2, $s0, $t2			#$s2=1 if radius<x else $s3=0
+    slt $s3, $t3, $zero			#$s3=1 if y<0 else $s3=0
+    or $s4, $s2, $s3			#$s4 = $s2 && $s3
+    beq $s4, $t1, update		#if $s4==1, end
+    mul $t4, $t2, $t2			#$t4 = x^2
+    mul $t5, $t3, $t3			#$t5 = y^2
+    add $t6, $t5, $t4			#t6 = x^2 + y^2
+    slt $t8, $t6, $t7			#$t8=1 if x^2 + y^2 < radius^2 else $t8=0
+    beq $t8, $zero, else		#if $t8=0 jump to else, else continue with if
+if:
+    add $t9, $t3, $t1			#$t9=y+1
+    add $t0, $t0, $t9			#$t0 = count = count + y + 1
+    add $t2, $t2, $t1			#$t2 = x = x+1
+    j while
+else:
+    sub $t3, $t3, $t1			#$t3 = y = y-1
+    j while
+update:
+    sll $t0, $t0, 2
+    addi $t0, $t0, 1 
+end:
+    sw $t0, count			#$t0 is stored in count
+    add $v0, $t0, $zero			#$t0 is stored in return register $v0
+    nop

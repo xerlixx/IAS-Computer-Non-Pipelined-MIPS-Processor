@@ -1,0 +1,34 @@
+.data
+num:	.word 8
+fib:	.word 0
+i:      .word 0
+a:	.word 0
+b:	.word 1
+
+.text
+main:
+    lw $s0, fib				# Load fib
+    lw $t0, a				# Load a
+    lw $t1, b				# Load b
+    lw $t2, num				# Load n
+    addi $t3, $zero, 2			# set a variable to 2
+    slt $t4, $t3, $t2			# checking n < 2
+    addi $t5, $zero, 1			# set a variable to 1 to execute an if statement
+    bne $t4, $t5, if			# executing if statement using beq
+    lw $t7, a				# Load zero to a variable
+    lw $t6, i				# Load i (iterative variable)
+    sub $s1, $t2, $t3			# fixing a variable to n-2
+    j for_loop				# executing for loop
+for_loop:
+    slt $t4, $t6, $s1			# checking i < n-2 (looping condition)
+    beq $t4, $t7, end			# executing for loop using beq
+    add $s0, $t0, $t1			# fib = a + b
+    add $t0, $t1, $zero			# a = b
+    add $t1, $s0, $zero			# b = fib
+    add $t6, $t6, $t5			# updating iterative variable i
+    j for_loop				# looping
+if:
+    sub $t2, $t2, $t5			# n = n - 1
+    add $s0, $t2, $zero		# copying t2 to s2
+end:
+    add $v0, $zero, $s0			# Loading into return register

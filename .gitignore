@@ -1,0 +1,9 @@
+bin/
+obj/
+*.exe
+*.o
+*.pyc
+__pycache__/
+.vscode/
+.idea/
+*.log
